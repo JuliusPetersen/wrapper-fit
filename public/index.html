@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wrapper fit 2027</title>
+<meta name="description" content="Which of Europe's new tax-advantaged investment accounts fit a global ETF savings plan, market by market, with a calculator and a launch order. Independent work by Julius Petersen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f3f5f2;
+  --sheet: #fbfcfa;
+  --ink: #1f2a44;
+  --ink-2: #4a5468;
+  --ink-3: #6a7385;
+  --rule: #cdd3cc;
+  --rule-soft: #e2e6e0;
+  --fit: #0e6b5f;
+  --fit-bg: #e1efea;
+  --part: #8a5a00;
+  --part-bg: #f6ecd6;
+  --nofit: #a23535;
+  --nofit-bg: #f6e2e0;
+  --open: #4a5468;
+  --open-bg: #e7e9ee;
+  --s-acc: #2a78d6;
+  --s-ord: #eb6834;
+  --focus: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #161a22;
+    --sheet: #1c212b;
+    --ink: #e8ebf0;
+    --ink-2: #b9c0cc;
+    --ink-3: #959dab;
+    --rule: #39404d;
+    --rule-soft: #2a303b;
+    --fit: #5cc3b2;
+    --fit-bg: #173a35;
+    --part: #e5b456;
+    --part-bg: #3b3020;
+    --nofit: #ef8a84;
+    --nofit-bg: #432424;
+    --open: #b9c0cc;
+    --open-bg: #2a303b;
+    --s-acc: #3987e5;
+    --s-ord: #d95926;
+    --focus: #6da7ec;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161a22; --sheet: #1c212b; --ink: #e8ebf0; --ink-2: #b9c0cc; --ink-3: #959dab;
+  --rule: #39404d; --rule-soft: #2a303b; --fit: #5cc3b2; --fit-bg: #173a35; --part: #e5b456; --part-bg: #3b3020;
+  --nofit: #ef8a84; --nofit-bg: #432424; --open: #b9c0cc; --open-bg: #2a303b; --s-acc: #3987e5; --s-ord: #d95926; --focus: #6da7ec;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Public Sans", system-ui, sans-serif; font-size: 17px; line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+a { color: inherit; text-decoration-color: var(--ink-3); text-underline-offset: 2px; }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+.measure { max-width: 680px; }
+header.top { padding: 40px 0 8px; }
+.byline { font-size: 14px; color: var(--ink-3); margin: 0 0 28px; }
+h1 { font-size: clamp(30px, 5.2vw, 46px); line-height: 1.1; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 18px; max-width: 860px; }
+.lede { font-size: 19px; color: var(--ink-2); margin: 0 0 10px; }
+h2 { font-size: 26px; line-height: 1.2; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.01em; }
+h3 { font-size: 18px; margin: 26px 0 6px; font-weight: 600; }
+section { padding: 36px 0; border-top: 1px solid var(--rule); }
+p { margin: 0 0 14px; }
+.small { font-size: 14px; color: var(--ink-3); }
+
+/* timeline strip: months of 2027 with launch marks */
+.strip { margin: 26px 0 6px; }
+.strip-grid { display: grid; grid-template-columns: repeat(12, 1fr); border-top: 2px solid var(--ink); }
+.strip-grid span { font-size: 12px; color: var(--ink-3); padding-top: 4px; border-left: 1px solid var(--rule-soft); padding-left: 4px; }
+.strip-marks { position: relative; height: 74px; }
+.mark { position: absolute; top: 8px; font-size: 13px; line-height: 1.25; padding-left: 8px; border-left: 3px solid var(--ink); }
+.mark b { display: block; font-weight: 600; }
+
+/* fit matrix */
+.matrix-scroll { overflow-x: auto; margin: 18px -16px 0; padding: 0 16px; }
+table { border-collapse: collapse; width: 100%; }
+.matrix { min-width: 860px; background: var(--sheet); }
+.matrix th, .matrix td { text-align: left; vertical-align: top; padding: 12px 12px; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.matrix thead th { font-size: 14px; font-weight: 600; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
+.matrix tbody th { font-weight: 700; width: 130px; }
+.matrix tbody th small { display: block; font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.v { display: inline-block; font-weight: 600; font-size: 13px; padding: 1px 8px; border-radius: 3px; margin-bottom: 4px; }
+.v::before { margin-right: 5px; }
+.v.fit { color: var(--fit); background: var(--fit-bg); } .v.fit::before { content: "\2713"; }
+.v.part { color: var(--part); background: var(--part-bg); } .v.part::before { content: "\25D0"; }
+.v.no { color: var(--nofit); background: var(--nofit-bg); } .v.no::before { content: "\2715"; }
+.v.open { color: var(--open); background: var(--open-bg); } .v.open::before { content: "?"; }
+.matrix td p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.ref { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+
+/* calculator */
+.calc { display: grid; grid-template-columns: 280px 1fr; gap: 28px; margin-top: 18px; }
+.controls { background: var(--sheet); border: 1px solid var(--rule); padding: 18px; align-self: start; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+legend, label.lab { font-size: 14px; font-weight: 600; display: block; margin-bottom: 6px; }
+.seg { display: flex; border: 1px solid var(--rule); }
+.seg label { flex: 1; text-align: center; padding: 7px 4px; font-size: 15px; cursor: pointer; border-right: 1px solid var(--rule); }
+.seg label:last-child { border-right: 0; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg input:checked + span { font-weight: 700; }
+.seg label:has(input:checked) { background: var(--ink); color: var(--paper); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+input[type=number] { width: 100%; font: inherit; padding: 7px 9px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 2px; }
+.field { margin-bottom: 14px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; margin-bottom: 8px; }
+.check input { margin-top: 5px; }
+.hint { font-size: 13px; color: var(--ink-3); margin: 4px 0 0; }
+.result-head { font-size: 22px; line-height: 1.3; font-weight: 700; margin: 0 0 8px; }
+.result-sub { color: var(--ink-2); margin: 0 0 16px; }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 14px; }
+.figs div { padding: 10px 12px 10px 0; }
+.figs dt { font-size: 13px; color: var(--ink-3); }
+.figs dd { margin: 0; font-size: 20px; font-weight: 600; }
+.key { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+.chart-wrap { position: relative; }
+svg.chart { width: 100%; height: auto; display: block; }
+.chart .grid line { stroke: var(--rule-soft); }
+.chart .axis text, .chart .lbl { fill: var(--ink-3); font-size: 12px; font-family: inherit; }
+.chart .end { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.tip { position: absolute; pointer-events: none; background: var(--sheet); border: 1px solid var(--rule); padding: 8px 10px; font-size: 13px; line-height: 1.4; display: none; min-width: 170px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.error { color: var(--nofit); font-weight: 600; }
+details { margin-top: 10px; }
+summary { cursor: pointer; font-size: 15px; color: var(--ink-2); }
+.yt { font-size: 14px; margin-top: 8px; }
+.yt th, .yt td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--rule-soft); }
+.yt th:first-child, .yt td:first-child { text-align: left; }
+
+/* memo */
+ol.order { padding-left: 22px; margin: 0; }
+ol.order > li { margin-bottom: 18px; padding-left: 4px; }
+ol.order > li > b { display: block; font-size: 18px; }
+.plan { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 28px; margin-top: 10px; }
+.plan div { border-top: 1px solid var(--rule); padding: 10px 0; }
+.plan h4 { margin: 0 0 4px; font-size: 15px; }
+.plan ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--ink-2); }
+.qs li { margin-bottom: 8px; }
+.markets { min-width: 640px; font-size: 14px; background: var(--sheet); }
+.markets th, .markets td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.markets thead th { border-bottom: 2px solid var(--ink); color: var(--ink-2); font-weight: 600; }
+footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; font-size: 14px; color: var(--ink-3); }
+ul.src { padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+ul.src li { margin-bottom: 5px; overflow-wrap: anywhere; }
+
+@media (max-width: 820px) {
+  .calc { grid-template-columns: 1fr; }
+  .plan { grid-template-columns: 1fr; }
+  .strip-grid span { font-size: 10px; padding-left: 2px; }
+  .strip-marks { height: 118px; }
+  .mark { font-size: 12px; }
+  .mark.low { top: 62px; }
+}
+@media (max-width: 480px) {
+  .figs { grid-template-columns: 1fr 1fr; }
+  .figs div:last-child { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <p class="byline">Independent analysis by <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a>, MSc student at Nova SBE, Lisbon. Not affiliated with or endorsed by Trade Republic. As of 26 November 2026.</p>
+  <h1>Which of Europe's new investment accounts fit a global ETF savings plan?</h1>
+  <div class="measure">
+    <p class="lede">In 2027 Germany, Poland, Ireland and Spain open new tax-advantaged investment accounts. They look alike from far away. For the product most people at Trade Republic start with, a monthly savings plan into a global ETF, they are very different.</p>
+    <p>In Ireland the new account makes that plan clearly better. In Spain a global ETF is not allowed in. In Poland it is allowed but pays a tax on its value every year, so it only wins when returns stay high. This page compares the accounts across Trade Republic's 18 markets from public sources and suggests an order.</p>
+  </div>
+  <div class="strip" aria-label="Launch dates in 2027">
+    <div class="strip-grid" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+    <div class="strip-marks">
+      <div class="mark" style="left:0"><b>1 Jan</b>Germany: Altersvorsorgedepot<br>Poland: OKI</div>
+      <div class="mark low" style="left:50%"><b>1 Jul</b>Ireland: Investment Account</div>
+    </div>
+  </div>
+  <p class="small">Spain's account has no date yet. It is law since 8 October 2026 but cannot be sold until a ministerial tax order is out. Slovenia's INR has been live since March 2026.</p>
+</header>
+
+<main>
+<section class="wrap" id="matrix" aria-labelledby="h-matrix">
+  <h2 id="h-matrix">The accounts side by side</h2>
+  <div class="measure"><p>Three questions decide what Trade Republic would have to build in each market. May an EU bank with a local branch offer the account? Does a global ETF earn the tax break? Who does the tax work?</p></div>
+  <div class="matrix-scroll" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
+  <table class="matrix">
+    <thead><tr>
+      <th scope="col">Market</th>
+      <th scope="col">Can a bank like Trade Republic offer it?</th>
+      <th scope="col">Does a global ETF earn the tax break?</th>
+      <th scope="col">Who does the tax work</th>
+      <th scope="col">Trade Republic today</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row">Ireland<small>Investment Account, 1 Jul 2027</small></th>
+        <td><span class="v fit">Yes</span><p>MiFID firms, banks, fund managers and insurers. Eligible EEA providers do not need to be based in Ireland.</p><span class="ref">Finance (No. 2) Bill 2026; DoF roadmap</span></td>
+        <td><span class="v fit">Yes</span><p>Listed shares and UCITS ETFs are eligible. 1% a year on the average value above €50,000. No deemed disposal inside.</p></td>
+        <td><p>The provider values the account daily, calculates the 1% and pays it to Revenue. €12,000 a year cap, one account per person.</p></td>
+        <td><p>Ordinary account only. Irish ETF holders pay 38% exit tax (35% from 2027) and deemed disposal every eight years.</p></td>
+      </tr>
+      <tr>
+        <th scope="row">Poland<small>OKI, 1 Jan 2027</small></th>
+        <td><span class="v open">To confirm</span><p>The act names domestic banks, brokerage houses and foreign investment firms with a Polish branch. Trade Republic asked in January 2026 to add credit institutions. A consolidated text of the securities act counts foreign credit institutions as foreign investment firms.</p><span class="ref">Dz.U. 2026 poz. 1098, art. 2(1)(16); TR submission 16 Jan 2026</span></td>
+        <td><span class="v part">Partly</span><p>A global ETF may sit in an OKI but is taxed on its value from the first złoty (0.85% in 2027). Only Polish shares, PLN cash, Polish bonds and funds with at least 70% of these are exempt, up to 100,000 zł.</p><span class="ref">Art. 25, 26, 43</span></td>
+        <td><p>The provider files a yearly information by end of February. The investor files and pays through e-Urząd by 31 May.</p></td>
+        <td><p>Polish branch notified to the KNF, Polish IBAN and złoty trading since Sept 2025. No IKE or IKZE.</p></td>
+      </tr>
+      <tr>
+        <th scope="row">Spain<small>Cuenta Financia Europa, date open</small></th>
+        <td><span class="v fit">Yes</span><p>Banks and investment firms that report to the tax agency. Trade Republic has a Spanish branch and already withholds tax. Its country head said it will launch once the order is final.</p><span class="ref">RDL 29/2026; Finantres, 9 Oct 2026</span></td>
+        <td><span class="v no">No</span><p>Funds must hold at least 70% EEA assets, 50% equity and 35% EEA equity, and be on a CNMV list. A global ETF fails. Gains are deferred, and after five years the first €10,000 plus 20% of the rest are exempt.</p></td>
+        <td><p>The provider reports every account yearly and tracks the five years per contribution. €150,000 cap, one account per person.</p></td>
+        <td><p>Branch since March 2025, Spanish IBAN and automatic withholding since June 2025, over one million customers.</p></td>
+      </tr>
+      <tr>
+        <th scope="row">Germany<small>Altersvorsorgedepot, 1 Jan 2027</small></th>
+        <td><span class="v fit">Yes</span><p>Certified by the BZSt.</p></td>
+        <td><span class="v fit">Yes</span><p>State bonus on contributions, taxed at payout. Not modelled here.</p></td>
+        <td><p>Provider, with certification.</p></td>
+        <td><p>Free product announced 13 Oct 2026. Frühstart-Rente for children from 2027.</p></td>
+      </tr>
+      <tr>
+        <th scope="row">France<small>PEA, live</small></th>
+        <td><span class="v fit">Yes</span><p>Offered through Trade Republic's French branch since 9 Jan 2025.</p></td>
+        <td><span class="v part">Only PEA-eligible ETFs</span><p>The fund must hold at least 75% EU shares, so a plain MSCI World ETF does not qualify.</p></td>
+        <td><p>Provider.</p></td>
+        <td><p>Live. The template for the other markets.</p></td>
+      </tr>
+      <tr>
+        <th scope="row">Slovenia<small>INR, live since Mar 2026</small></th>
+        <td><span class="v part">With extra steps</span><p>Foreign providers need a Slovenian tax number, entry in the ATVP register and a reporting system.</p><span class="ref">Ministry of Finance note</span></td>
+        <td><span class="v open">Not checked</span><p>Local guides say foreign ETFs only fit the basic sub-account.</p></td>
+        <td><p>Provider.</p></td>
+        <td><p>Not a provider. Guides tell Slovenians to use a local INR for long-term money.</p></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="margin-top:12px">Italy, Portugal and Austria are still discussing accounts. In Latvia, Lithuania and Estonia the investor declares the account to the tax office. The full list of 18 markets is further down.</p>
+</section>
+
+<section class="wrap" id="calculator" aria-labelledby="h-calc">
+  <h2 id="h-calc">What the new account is worth to one saver</h2>
+  <div class="measure"><p>A monthly savings plan, everything sold at the end. The ordinary account is taxed under today's rules, the new account under its law. The numbers are illustrations, not advice.</p></div>
+  <div class="calc">
+    <form class="controls" id="form" novalidate>
+      <fieldset>
+        <legend>Market</legend>
+        <div class="seg">
+          <label><input type="radio" name="country" value="IE" checked><span>Ireland</span></label>
+          <label><input type="radio" name="country" value="PL"><span>Poland</span></label>
+          <label><input type="radio" name="country" value="ES"><span>Spain</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label class="lab" for="monthly">Monthly amount (<span id="cur">€</span>)</label>
+        <input id="monthly" type="number" inputmode="decimal" min="1" step="10" value="200">
+      </div>
+      <div class="field">
+        <label class="lab" for="years">Years</label>
+        <input id="years" type="number" inputmode="numeric" min="1" max="40" value="20">
+      </div>
+      <div class="field">
+        <label class="lab" for="ret">Yearly return after fund costs (%)</label>
+        <input id="ret" type="number" inputmode="decimal" step="0.5" value="6">
+      </div>
+      <div id="opt-PL" hidden>
+        <label class="check"><input type="checkbox" id="plq"><span>Fund qualifies for the exemption (at least 70% Polish assets)</span></label>
+        <div class="field">
+          <label class="lab" for="plrate">OKI rate from 2028 (%)</label>
+          <input id="plrate" type="number" step="0.01" value="0.71">
+          <p class="hint">19% of the NBP reference rate. 0.71% uses today's 3.75%.</p>
+        </div>
+      </div>
+      <div id="opt-ES" hidden>
+        <label class="check"><input type="checkbox" id="ese"><span>Fund is on the eligible list (EEA-focused, not a global ETF)</span></label>
+      </div>
+      <p class="hint" id="err" role="alert"></p>
+    </form>
+    <div>
+      <p class="result-head" id="head" aria-live="polite"></p>
+      <p class="result-sub" id="sub"></p>
+      <dl class="figs">
+        <div><dt>You pay in</dt><dd id="f-in"></dd></div>
+        <div><dt><span class="key" style="background:var(--s-ord)"></span>Ordinary account, after tax</dt><dd id="f-ord"></dd></div>
+        <div><dt><span class="key" style="background:var(--s-acc)"></span>New account, after tax</dt><dd id="f-acc"></dd></div>
+      </dl>
+      <div class="chart-wrap">
+        <svg class="chart" id="chart" viewBox="0 0 640 280" role="img" aria-labelledby="chart-title"><title id="chart-title">Value after tax if sold at the end of each year</title></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <details>
+        <summary>Year by year as a table</summary>
+        <div class="matrix-scroll" style="margin:0"><table class="yt" id="ytable"></table></div>
+      </details>
+      <details>
+        <summary>How it is calculated</summary>
+        <ul class="small" id="assumptions"></ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="order" aria-labelledby="h-order">
+  <h2 id="h-order">A suggested order</h2>
+  <div class="measure">
+    <p>The order follows one question. Where does the account improve what Trade Republic already sells, and where does it ask for a new product first?</p>
+    <ol class="order">
+      <li><b>Ireland first, as a tax operations project</b>
+        The product stays the same. A €200 monthly plan over 20 years at 6% ends about €15,700 higher in the new account, because exit tax and deemed disposal fall away. Providers from other EEA countries are allowed, and the start date is fixed for 1 July 2027. The work sits in tax and operations. Existing ETFs cannot be moved in, so selling them would trigger exit tax. The account should be built for new monthly money, and the app should not push people to sell.</li>
+      <li><b>Spain second, as a product project</b>
+        Trade Republic has the branch, the tax link to Hacienda and over a million customers. What it lacks is an eligible fund range, because a global ETF is not allowed in. The French PEA range could be the starting point, since a fund with 75% EU shares should clear Spain's 70% EEA and 35% EEA-equity tests. That is a hypothesis until the CNMV list exists. The benefit for a €200 plan in an eligible fund is about €3,400 over 20 years, and nothing before year five.</li>
+      <li><b>Poland third, after a legal check</b>
+        First confirm that a credit institution's Polish branch may run an OKI. If it may, the account is a poor home for a long-term global ETF. At 800 zł a month for 20 years, it needs about 4.9% a year just to break even with an ordinary account, and it loses in flat years. The account fits Polish shares, Polish bonds and PLN cash, which are exempt up to 100,000 zł. The 25,000 zł exemption for PLN savings is worth a closer look for Trade Republic's interest product, if the law lets a branch offer that form. XTB plans its OKI for January 2027.</li>
+      <li><b>Watch Italy, Portugal and Austria. Make the Baltic accounts easy</b>
+        Italy may add an account to its 2027 budget by amendment. Its draft takes EU shares and equity funds only, like Spain. Portugal has two proposals, and Austria no decision. In Latvia and Lithuania investors can declare a foreign account themselves. A help page and a clean yearly statement may be all that is needed there. This is still a hypothesis.</li>
+    </ol>
+  </div>
+
+  <h3>Ireland, what has to be ready by 1 July 2027</h3>
+  <div class="plan">
+    <div><h4>Tax and legal</h4><ul><li>Registration with Revenue as an account provider and the return and payment flow for the 1% tax</li><li>Confirm the provider rules in the final Finance Act and the minister's start order</li></ul></div>
+    <div><h4>Product</h4><ul><li>A separate account with its own savings plans, eligible assets only (no crypto, no derivatives)</li><li>The €12,000 yearly cap, counted on contributions, with withdrawals not freeing room</li></ul></div>
+    <div><h4>Operations</h4><ul><li>Daily valuation and the yearly average, a year-end tax run, selling units when cash is short</li><li>Transfers to and from other providers, and closing the account</li></ul></div>
+    <div><h4>Onboarding and support</h4><ul><li>Checks for Irish tax residence, age 18 and PPSN, and one account per person</li><li>A plain explanation of why old ETFs stay in the ordinary account</li></ul></div>
+  </div>
+  <div class="measure">
+    <h3>How to know it worked</h3>
+    <p>The share of Irish customers with a savings plan who open the account in the first 90 days. The share of new Irish savings-plan money that goes into it. Support tickets about the cap or about tax per 1,000 accounts.</p>
+  </div>
+</section>
+
+<section class="wrap" id="questions" aria-labelledby="h-q">
+  <h2 id="h-q">Questions this page cannot answer</h2>
+  <div class="measure">
+    <ul class="qs">
+      <li>Does a German credit institution with a Polish branch count as a foreign investment firm under art. 2(1)(16) of the OKI act? And can it offer the bank-account form of an OKI?</li>
+      <li>Which reporting format will Spain's ministerial order set, and when? Will synthetic PEA ETFs, which hold EU shares but track a global index, make the CNMV list?</li>
+      <li>What registration does Irish Revenue require from an EEA provider without an Irish entity?</li>
+      <li>How many customers Trade Republic has in Ireland, Poland and Spain. These numbers are not public, so this page does not size the prize in customers.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" id="markets" aria-labelledby="h-markets">
+  <h2 id="h-markets">All 18 markets</h2>
+  <div class="matrix-scroll" tabindex="0" role="region" aria-label="All markets, scrolls sideways on small screens">
+  <table class="markets">
+    <thead><tr><th scope="col">Market</th><th scope="col">Account</th><th scope="col">Status on 26 Nov 2026</th><th scope="col">Trade Republic</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Germany</th><td>Altersvorsorgedepot, Frühstart-Rente</td><td>Law, start 1 Jan 2027. Frühstart-Rente passed the Bundestag on 16 Oct 2026</td><td>Announced</td></tr>
+      <tr><th scope="row">France</th><td>PEA</td><td>Live</td><td>Offers it</td></tr>
+      <tr><th scope="row">Ireland</th><td>Investment Account</td><td>Finance Bill published 19 Oct 2026, start 1 Jul 2027</td><td>Not announced</td></tr>
+      <tr><th scope="row">Poland</th><td>OKI (also IKE, IKZE)</td><td>Law, start 1 Jan 2027</td><td>Asked to be eligible; no product announced</td></tr>
+      <tr><th scope="row">Spain</th><td>Cuenta Financia Europa</td><td>Decree-law in force, sales wait for a ministerial order</td><td>Preparing, per its country head</td></tr>
+      <tr><th scope="row">Slovenia</th><td>INR</td><td>Live since 5 Mar 2026</td><td>Not a provider</td></tr>
+      <tr><th scope="row">Italy</th><td>PIR; proposed savings and investment account</td><td>Account not in the draft 2027 budget; amendment possible</td><td>Italian branch, withholds tax</td></tr>
+      <tr><th scope="row">Portugal</th><td>PPR; proposed CIPI</td><td>Proposals by CMVM and one party</td><td>None found</td></tr>
+      <tr><th scope="row">Austria</th><td>Proposed Vorsorgedepot</td><td>No decision</td><td>None found</td></tr>
+      <tr><th scope="row">Finland</th><td>Osakesäästötili</td><td>Live, €100,000 deposits</td><td>None found</td></tr>
+      <tr><th scope="row">Latvia</th><td>Investment account regime</td><td>Live, investor notifies the tax office</td><td>None found</td></tr>
+      <tr><th scope="row">Lithuania</th><td>Investment account regime</td><td>Live since the 2025 tax year, investor declares</td><td>None found</td></tr>
+      <tr><th scope="row">Estonia</th><td>Investment account regime</td><td>Live; rules for foreign accounts to confirm</td><td>None found</td></tr>
+      <tr><th scope="row">Belgium</th><td>None for securities found</td><td>New capital gains tax from 2026</td><td>Branch reported, not confirmed</td></tr>
+      <tr><th scope="row">Netherlands</th><td>None found</td><td>Box 3 reform pending</td><td></td></tr>
+      <tr><th scope="row">Greece</th><td>None found</td><td></td><td></td></tr>
+      <tr><th scope="row">Luxembourg</th><td>None found</td><td></td><td></td></tr>
+      <tr><th scope="row">Slovakia</th><td>None found</td><td>Long-term gains already tax-free</td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap" id="notes" aria-labelledby="h-notes">
+  <h2 id="h-notes">Notes</h2>
+  <div class="measure">
+    <h3>Why I made this</h3>
+    <p>I applied to Trade Republic's Executive Office, which works on scaling across Europe and new products. Ten of 27 EU countries already have some tax-favoured account, and the Commission asked the rest to follow. I wanted to know what that means for one company in 18 markets, and found that the answer depends less on the tax rate than on two dull rules. Who may offer the account, and which funds count.</p>
+    <h3>What exists already</h3>
+    <p>There are calculators for single countries (inFakt and Bankier for OKI, several Irish sites, one in a Rankia article for Spain), and policy studies by the Commission, the ECB, New Financial and BETTER FINANCE. They help a saver decide or a government design. I found nothing that compares the accounts from a provider's side across Trade Republic's markets. Trade Republic surely tracks this internally. This page cannot see that work and is an outside-in view to check against it. The search log is in the repository.</p>
+    <h3>Not validated yet</h3>
+    <ul>
+      <li>No one at Trade Republic or any regulator has reviewed this. Legal points are readings of public texts, not legal advice.</li>
+      <li>Spain's and Ireland's details can still change with the ministerial order and the final Finance Act.</li>
+      <li>The calculator simplifies, see "How it is calculated". It has 10 automated tests on its rules, but no check by a tax adviser.</li>
+      <li>The Polish eligibility reading rests on one consolidated copy of the securities act.</li>
+    </ul>
+    <h3>Sources</h3>
+    <ul class="src">
+      <li>Ireland: Department of Finance, Roadmap for the Taxation of Retail Investment, 31 Aug 2026; Finance (No. 2) Bill 2026, <a href="https://www.oireachtas.ie/en/bills/bill/2026/98/">oireachtas.ie</a>; KPMG Ireland, <a href="https://kpmg.com/ie/en/insights/tax/budget-2027/investment-account.html">Investment Account</a>, 12 Oct 2026</li>
+      <li>Poland: <a href="https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf">Ustawa o osobistych kontach inwestycyjnych, Dz.U. 2026 poz. 1098</a>; <a href="https://www.gov.pl/attachment/97f5ea53-3f37-4667-bff4-f39b29c25e68">Trade Republic's submission on the draft, Jan 2026</a>; NBP reference rate 3.75% after the November 2026 meeting</li>
+      <li>Spain: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-20823">Real Decreto-ley 29/2026, BOE-A-2026-20823</a>; Artículo 14, 14 Oct 2026; <a href="https://finantresnoticias.com/bancos/trade-republic-prepara-cuenta-financia-europa-pero-aun-falta-paso-clave-hacienda/">Finantres Noticias, 9 Oct 2026</a></li>
+      <li>Trade Republic: press releases of 9 Jan 2025 (branches in France, Spain, Italy; PEA), 5 Jun 2025 (Spain) and 11 Sep 2025 (Poland); EQS release of 13 Oct 2026 (Altersvorsorgedepot)</li>
+      <li>EU: Commission Recommendation on savings and investment accounts, 30 Sep 2025; ECB, Financial Integration in Europe, May 2026, box 3</li>
+      <li>Slovenia: Ministry of Finance, notes on the INR act. Germany: Deutsche Rentenversicherung on the Frühstart-Rente, 19 Oct 2026</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Made by <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a> with Claude Code. Independent work from public sources, not affiliated with or endorsed by Trade Republic. Not investment or tax advice. <a href="https://github.com/JuliusPetersen/wrapper-fit">Source on GitHub</a>.</p>
+</footer>
+
+<script type="module">
+import { simulate, ASSUMPTIONS } from "./calc.js";
+
+const $ = (id) => document.getElementById(id);
+const form = $("form");
+const NS = "http://www.w3.org/2000/svg";
+const DEFAULT_MONTHLY = { IE: 200, ES: 200, PL: 800 };
+let lastCountry = "IE";
+
+$("assumptions").innerHTML = ASSUMPTIONS.map((a) => `<li>${a}</li>`).join("");
+
+function fmt(v, cur) {
+  const n = Math.round(v).toLocaleString("en-GB");
+  return cur === "PLN" ? `${n} zł` : `€${n}`;
+}
+
+function read() {
+  const country = form.country.value;
+  if (country !== lastCountry) {
+    if (Number($("monthly").value) === DEFAULT_MONTHLY[lastCountry]) $("monthly").value = DEFAULT_MONTHLY[country];
+    lastCountry = country;
+  }
+  $("opt-PL").hidden = country !== "PL";
+  $("opt-ES").hidden = country !== "ES";
+  $("cur").textContent = country === "PL" ? "zł" : "€";
+  return {
+    country,
+    params: {
+      monthly: Number($("monthly").value),
+      years: Math.round(Number($("years").value)),
+      annualReturn: Number($("ret").value) / 100,
+      plQualifying: $("plq").checked,
+      plRateLater: Number($("plrate").value) / 100,
+      esEligible: $("ese").checked,
+    },
+  };
+}
+
+function headline(r, p) {
+  const c = r.currency, d = r.difference;
+  if (r.country === "ES" && !p.esEligible) {
+    return ["A global ETF cannot go into the Spanish account.", "The result is the same as the ordinary account. Tick the eligible fund box to see the benefit for an EEA-focused fund."];
+  }
+  if (Math.abs(d) < 1) return ["No difference.", "With these inputs the new account changes nothing."];
+  const sign = d > 0 ? "more" : "less";
+  const after = `${p.years} year${p.years === 1 ? "" : "s"}`;
+  let sub = `After tax, if everything is sold after ${after}.`;
+  if (r.capped) sub += r.country === "IE" ? " Contributions above €12,000 a year go into an ordinary account." : " Contributions above €150,000 go into an ordinary account.";
+  if (r.country === "PL" && !p.plQualifying) sub += " A global ETF pays the asset tax on its full value.";
+  return [`${fmt(Math.abs(d), c)} ${sign} in the new account.`, sub];
+}
+
+function drawChart(r) {
+  const svg = $("chart");
+  while (svg.lastChild && svg.lastChild.tagName !== "title") svg.removeChild(svg.lastChild);
+  const W = 640, H = 280, m = { l: 64, r: 92, t: 16, b: 30 };
+  const a = r.seriesAccount, o = r.seriesOrdinary, n = a.length;
+  const maxV = Math.max(...a, ...o, 1);
+  const step = niceStep(maxV / 4);
+  const top = Math.ceil(maxV / step) * step;
+  const x = (i) => m.l + (n === 1 ? 0 : (i * (W - m.l - m.r)) / (n - 1));
+  const y = (v) => H - m.b - (v / top) * (H - m.t - m.b);
+  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+  const g = el("g", { class: "grid" });
+  for (let v = 0; v <= top + 1e-9; v += step) {
+    const l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", m.l); l.setAttribute("x2", W - m.r); l.setAttribute("y1", y(v)); l.setAttribute("y2", y(v));
+    g.appendChild(l);
+    el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", class: "lbl" }, short(v, r.currency));
+  }
+  const ticks = n <= 10 ? [...Array(n).keys()] : [0, Math.floor((n - 1) / 2), n - 1];
+  for (const i of ticks) el("text", { x: x(i), y: H - 10, "text-anchor": "middle", class: "lbl" }, `Year ${i + 1}`);
+  const path = (s) => s.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  el("path", { d: path(o), fill: "none", stroke: "var(--s-ord)", "stroke-width": 2, "stroke-linejoin": "round" });
+  el("path", { d: path(a), fill: "none", stroke: "var(--s-acc)", "stroke-width": 2, "stroke-linejoin": "round" });
+  const ya = y(a[n - 1]), yo = y(o[n - 1]);
+  const gap = Math.abs(ya - yo) < 16 ? (ya < yo ? -8 : 8) : 0;
+  el("text", { x: W - m.r + 8, y: ya + 4 - gap, class: "end" }, "New account");
+  el("text", { x: W - m.r + 8, y: yo + 4 + gap, class: "end" }, "Ordinary");
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--ink-3)", "stroke-width": 1, visibility: "hidden" });
+  const dots = [el("circle", { r: 4, fill: "var(--s-acc)", stroke: "var(--sheet)", "stroke-width": 2, visibility: "hidden" }), el("circle", { r: 4, fill: "var(--s-ord)", stroke: "var(--sheet)", "stroke-width": 2, visibility: "hidden" })];
+  const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" });
+  const tip = $("tip");
+  const show = (evt) => {
+    const box = svg.getBoundingClientRect();
+    const px = ((evt.clientX - box.left) / box.width) * W;
+    const i = Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (n - 1))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    dots[0].setAttribute("cx", x(i)); dots[0].setAttribute("cy", y(a[i])); dots[1].setAttribute("cx", x(i)); dots[1].setAttribute("cy", y(o[i]));
+    dots.forEach((d) => d.setAttribute("visibility", "visible"));
+    tip.innerHTML = `<b>Year ${i + 1}</b><br><span class="key" style="background:var(--s-acc)"></span>New account ${fmt(a[i], r.currency)}<br><span class="key" style="background:var(--s-ord)"></span>Ordinary ${fmt(o[i], r.currency)}`;
+    tip.style.display = "block";
+    const left = (x(i) / W) * box.width;
+    tip.style.left = `${Math.min(left + 12, box.width - 190)}px`;
+    tip.style.top = `${(m.t / H) * box.height + 4}px`;
+  };
+  const hide = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); };
+  hit.addEventListener("pointermove", show);
+  hit.addEventListener("pointerleave", hide);
+}
+
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+function short(v, cur) {
+  const s = v >= 1e6 ? `${+(v / 1e6).toFixed(1)}m` : v >= 1000 ? `${Math.round(v / 1000)}k` : `${Math.round(v)}`;
+  return cur === "PLN" ? `${s} zł` : `€${s}`;
+}
+
+function table(r) {
+  const rows = r.seriesAccount.map((v, i) => `<tr><td>Year ${i + 1}</td><td>${fmt(r.seriesOrdinary[i], r.currency)}</td><td>${fmt(v, r.currency)}</td></tr>`).join("");
+  $("ytable").innerHTML = `<thead><tr><th scope="col">End of</th><th scope="col">Ordinary, after tax</th><th scope="col">New account, after tax</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+function update() {
+  const { country, params } = read();
+  try {
+    const r = simulate(country, params);
+    $("err").textContent = "";
+    const [h, s] = headline(r, params);
+    $("head").textContent = h; $("sub").textContent = s;
+    $("f-in").textContent = fmt(r.contributed, r.currency);
+    $("f-ord").textContent = fmt(r.ordinary.net, r.currency);
+    $("f-acc").textContent = fmt(r.account.net, r.currency);
+    drawChart(r); table(r);
+  } catch (e) {
+    $("err").textContent = e.message;
+    $("err").classList.add("error");
+  }
+}
+form.addEventListener("input", update);
+form.addEventListener("submit", (e) => e.preventDefault());
+update();
+</script>
+</body>
+</html>
