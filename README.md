@@ -26,7 +26,7 @@ The first idea was a map of which countries have an account. Reading the laws sh
 Static page, no build step. `public/calc.js` is the simulator, used by the page and by the tests.
 
 ```
-npm test                         # 10 tests on the tax rules and bad input
+npm test                         # 12 tests on the tax rules and bad input
 python3 -m http.server 8791 --directory public
 ```
 
