@@ -36,7 +36,7 @@ export const ASSUMPTIONS = [
   "One accumulating fund, bought monthly, all sold at the end of the period; no withdrawals before.",
   "Taxes due during the period (Irish deemed disposal, Irish 1% and Polish asset tax) are paid by selling fund units, so they reduce later growth.",
   "Return is after fund costs; no broker fees (Trade Republic savings plans are free).",
-  "Spain: no other savings income in the year of sale; state scale only.",
+  "Spain: no other savings income in the year of sale; full 2026 savings scale (19% to 30%).",
   "Ireland: deemed disposal taxes each monthly lot every 8 years; tax paid then is credited at the final sale.",
   "Poland: 0.85% in 2027, then the rate you set; the exemption is only modelled for funds that qualify (at least 70% Polish assets).",
 ];
@@ -136,7 +136,7 @@ export function simulate(country, params) {
     // year end: annual account taxes
     const yearEnd = (m + 1) % 12 === 0 || m === months - 1;
     if (yearEnd) {
-      const avg = yearAvgAcc; // average over the calendar year; months before the first contribution count as zero
+      const avg = yearAvgAcc; // average over the calendar year; the simulation always starts in January
       let tax = 0;
       if (country === "IE") tax = Math.max(0, avg - R.accountThreshold) * R.accountRate;
       if (country === "PL") {
@@ -169,11 +169,11 @@ export function simulate(country, params) {
 // tax due if everything were sold now
 function taxesAtSale(country, kind, book, R, monthNow, p = {}) {
   const lots = book.lots;
-  if (kind === "ord" || (kind === "acc" && country === "ES" && !p.esEligible)) {
-    return ordinarySaleTax(country, lots, R);
-  }
-  let t = 0;
-  if (kind === "acc" && country === "ES") {
+  if (kind === "ord") return ordinarySaleTax(country, lots, R);
+  if (country === "ES") {
+    // One savings base for the year of sale: account gain after the exemption plus any gain above the cap.
+    const overflowLots = book.overflow ? book.overflow.lots : [];
+    if (!p.esEligible) return ordinarySaleTax(country, lots.concat(overflowLots), R);
     let gainAll = 0, gainQual = 0;
     for (const l of lots) {
       const gain = l.value - l.cost;
@@ -181,11 +181,11 @@ function taxesAtSale(country, kind, book, R, monthNow, p = {}) {
       if (monthNow - l.month >= R.holdYears * 12) gainQual += Math.max(0, gain);
     }
     const exempt = Math.min(gainQual, R.fullExemptCap) + Math.max(0, gainQual - R.fullExemptCap) * R.partialExempt;
-    t = progressiveTax(Math.max(0, gainAll - exempt), R.brackets);
+    const overflowGain = overflowLots.reduce((s, l) => s + l.value - l.cost, 0);
+    return progressiveTax(Math.max(0, gainAll - exempt + overflowGain), R.brackets);
   }
-  // IE and PL accounts: no tax at withdrawal
-  if (book.overflow) t += ordinarySaleTax(country, book.overflow.lots, R);
-  return t;
+  // IE and PL accounts: no tax at withdrawal; contributions above the Irish cap are taxed as ordinary
+  return book.overflow ? ordinarySaleTax(country, book.overflow.lots, R) : 0;
 }
 
 function ordinarySaleTax(country, lots, R) {

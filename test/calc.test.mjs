@@ -35,6 +35,17 @@ test("a global ETF is not eligible for the Spanish account, so nothing changes",
   close(r.difference, 0);
 });
 
+test("a global ETF above the Spanish cap still shows no benefit", () => {
+  const r = simulate("ES", { monthly: 1000, years: 20, annualReturn: 0.06 });
+  assert.equal(r.capped, true);
+  close(r.difference, 0);
+});
+
+test("Spanish gains above the cap are taxed in one savings base with the account gain", () => {
+  const r = simulate("ES", { monthly: 1000, years: 20, annualReturn: 0.06, esEligible: true });
+  assert.ok(r.difference > 0 && r.difference < 20000, String(r.difference));
+});
+
 test("Spanish exemption needs five years", () => {
   const short = simulate("ES", { ...base, years: 4, esEligible: true });
   close(short.difference, 0);
